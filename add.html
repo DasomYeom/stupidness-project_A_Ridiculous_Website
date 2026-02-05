@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Compilation of Advertisements - Stupidness</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="video.css"> 
+     <link rel="stylesheet" href="add.css">
+</head>
+<body>
+    <div class="top-title-box" onclick="location.href='main.html'">
+        A Ridiculous Website
+    </div>
+
+    <div class="window main-banner">
+        <div class="win-header blue"><span>Great_Add!!</span></div>
+        <div class="win-body">
+            <h1 class="video-main-title">Compilation of<br>Advertisements</h1>
+        </div>
+    </div>
+
+    <div id="ad-gallery-container" style="min-height: 500px; display: flex; justify-content: center; align-items: center; padding: 20px;">
+        <div class="window ad-window" style="width: 450px; position: relative;">
+            <div class="win-header blue">
+                <span>URGENT_MESSAGE.exe</span>
+                <button class="win-close-btn" onclick="location.reload()">X</button>
+            </div>
+            <div class="win-body ad-content" style="background: #000; height: 400px; display: flex; align-items: center; overflow: hidden;">
+                <img id="main-ad-img" src="add1.png" style="width: 100%; height: auto; display: block;">
+            </div>
+        </div>
+    </div>
+
+    <div class="ad-controls" style="position: relative; height: 150px; margin-top: 20px; text-align: center;">
+        <button class="pill-btn" onclick="saveAdImage()">I LOVE IT</button>
+        <button class="pill-btn" id="next-ad-btn">Next</button>
+        
+        <button class="pill-btn" id="runaway-back-btn" style="position: absolute; left: 50%; transform: translateX(-50%); top: 80px;">
+            Close and back to main page
+        </button>
+    </div>
+
+    <footer>
+        <div class="footer-btn-row">
+            <button class="pill-btn" onclick="location.href='main.html'">Description</button>
+            <button class="pill-btn" onclick="location.href='creator.html'">About_Creator</button>
+            <button class="pill-btn" onclick="location.href='support.html'">About_This_Page</button>
+        </div>
+        <div class="footer-credits">
+            <p>© 2026 OCAD University Graphic Design - Stupidness | by. Dasom Yeom</p>
+        </div>
+    </footer>
+
+    <script src="add.js"></script>
+</body>
+</html>

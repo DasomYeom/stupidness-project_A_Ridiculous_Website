@@ -1,0 +1,197 @@
+/* video.css */
+
+/* 모든 폰트 Tahoma 강제 고정 */
+* {
+    font-family: 'Tahoma', sans-serif !important;
+}
+
+body {
+    /* 🚨 flex 정렬을 제거하거나 최소 높이 설정을 변경합니다 */
+    display: block !important; 
+    margin: 0 !important;
+    padding: 0 !important;
+    /* 🚨 페이지가 아래로 길어질 수 있도록 하단 패딩을 대폭 추가 (아주 중요!) */
+    padding-bottom: 800px !important; 
+    background-color: #008080 !important;
+    /* 가로 스크롤은 막고 세로 스크롤은 허용 */
+    overflow-x: hidden !important;
+    overflow-y: auto !important; 
+}
+
+/* 핑크색 상단 박스 */
+.top-title-box {
+    background-color: #ff00ff;
+    color: black;
+    padding: 10px 40px;
+    font-size: 24px;
+    font-weight: bold;
+    border: 3px solid black;
+    margin: 20px auto !important; /* 가운데 정렬을 위해 auto 추가 */
+    /* 🚨 너비를 글자 길이에 딱 맞게 고정합니다 */
+    width: fit-content !important; 
+    box-shadow: 4px 4px 0px black;
+    cursor: pointer;
+    display: block !important; /* 중앙 정렬을 위해 block 유지 */
+}
+
+.window {
+  width: 780px !important; /* 모든 창은 기본 780px */
+    margin: 0 auto 40px auto !important; /* 중앙 정렬 + 아래 간격 */
+    position: relative !important; /* 🚨 absolute나 fixed를 쓰지 마세요 */
+    display: block !important;
+}
+
+/* 메인 배너 */
+.main-banner {
+    width: 780px !important;
+    margin-top: 50px !important;
+    margin-bottom: 30px !important;
+}
+/* 볼륨 조절기 (이제 위치가 고정되지 않고 흐름을 따릅니다) */
+#volume-window {
+    width: 220px !important;
+    margin-bottom: 60px !important;
+    /* JS에서 transform: rotate()를 쓰더라도 위치는 relative여야 합니다 */
+}
+
+.main-video-display {
+    background: #000 !important;
+    height: 500px !important; /* 창 높이를 세로 영상에 맞춰 조금 더 키워줍니다 */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important; /* 박스 밖으로 나가는 영상은 숨김 */
+    border: 2px inset #fff; /* 윈도우 창 느낌 디테일 */
+}
+
+.main-video-display video {
+    /* 🚨 핵심: 영상이 창을 삐져나가지 않게 제한 */
+    max-width: 100% !important; 
+    max-height: 100% !important;
+    width: auto !important; /* 비율 유지 */
+    height: auto !important; /* 비율 유지 */
+    
+    /* 🚨 영상이 꽉 차는 게 아니라 '전체'가 보이게 설정 */
+    object-fit: contain !important; 
+}
+
+.video-main-title {
+    font-size: 60px !important;
+    font-style: italic !important;
+    font-weight: bold;
+    margin: 0 !important;
+    padding: 20px 0;
+    text-align: center;
+}
+
+/* 🚨 6개 카드 그리드 설정 */
+.video-link-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 300px) !important; 
+    gap: 40px !important;
+    width: fit-content !important;
+    margin: 0 auto !important;
+}
+.video-slot {
+    width: 300px !important;
+    height: 200px !important;
+}
+
+.video-slot .win-body {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #808080 !important;
+}
+
+/* 🚨 3. 볼륨 조절기 창: 독립적인 위치 */
+#volume-window {
+    width: 220px !important;
+    margin: 20px auto 60px auto !important; /* 영상 아래 20px, 그리드 위 60px 간격 */
+    position: relative !important; /* absolute나 fixed를 절대 쓰지 마세요 */
+    display: block !important;
+    z-index: 100;
+}
+
+.volume-bar-container {
+    width: 100%;
+    height: 12px;
+    background: #eee;
+    border: 2px inset #fff;
+    position: relative;
+    margin: 10px 0;
+}
+
+#volume-handle {
+    width: 20px;
+    height: 20px;
+    background: #0000ff;
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: left 0.2s ease;
+}
+
+/* 푸터 고정 */
+footer {
+    position: fixed !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    z-index: 9999 !important;
+    background: #c0c0c0 !important;
+}
+
+/* 인스타그램 링크 창 스타일 */
+.social-window {
+    /* 🚨 고정 너비를 설정해야 auto 마진이 작동합니다 */
+    width: 500px !important; 
+    
+    /* 🚨 상하 마진은 디자인에 맞춰 조절하고, 좌우는 반드시 auto로 설정 */
+    margin: 20px auto !important; 
+    
+    /* 혹시 모를 쏠림 방지를 위해 display 설정 확인 */
+    display: block !important; 
+    position: relative !important;
+}
+
+.social-body {
+    display: flex !important;
+    justify-content: center !important; /* 내부 버튼들도 가운데로 모음 */
+    align-items: center !important;
+    gap: 20px;
+    padding: 10px !important;
+}
+
+.insta-btn {
+    display: flex;
+    align-items: center;
+    background: #e0e0e0;
+    border: 2px outset #fff;
+    padding: 5px 15px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0px #000;
+    transition: transform 0.1s;
+}
+
+.insta-btn:active {
+    border: 2px inset #fff;
+    transform: translate(1px, 1px);
+}
+
+.insta-btn img {
+    /* 🚨 기존 20px에서 30px~35px 정도로 키워줍니다 */
+    width: 35px !important; 
+    height: 35px !important;
+    margin-right: 12px !important; /* 아이콘과 글자 사이 간격도 조금 더 넓힘 */
+    
+    /* 🚨 이미지가 찌그러지지 않게 비율 유지 */
+    object-fit: contain !important; 
+}
+
+.insta-btn span {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+}

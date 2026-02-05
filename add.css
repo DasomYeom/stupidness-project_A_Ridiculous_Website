@@ -1,0 +1,36 @@
+#main-ad-img {
+    max-width: 100%;
+    max-height: 100%; /* 👈 이미지가 박스 높이를 넘지 못하게 제한 */
+    object-fit: contain !important; /* 👈 비율을 유지하며 박스 안에 가둠 */
+    width: auto;
+    height: auto;
+}
+
+/* 1. 모든 버튼의 공통 스타일 (모양만 정의) */
+.pill-btn {
+    cursor: pointer;
+    background-color: #fff;
+    border: 1px solid #000;
+    box-shadow: 2px 2px 0px #000;
+    font-weight: bold;
+    font-family: inherit;
+}
+
+/* 2. 🚨 광고 조작 버튼만 크게 (I LOVE IT, Next 등) */
+.ad-controls .pill-btn {
+    padding: 12px 30px !important; 
+    font-size: 18px !important;
+    margin: 0 10px;
+}
+
+/* 3. ✅ 푸터 버튼은 원래대로 작게 */
+footer .pill-btn {
+    padding: 5px 15px !important; 
+    font-size: 13px !important;
+    margin: 0 5px;
+}
+
+/* 도망가는 버튼이 너무 커지지 않게 조정 */
+#runaway-back-btn {
+    min-width: 200px;
+}
